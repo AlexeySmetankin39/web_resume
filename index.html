@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Инженер-разработчик промышленного оборудования | Портфолио</title>
+    <title>А.И. Сметанкин | Портфолио</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
@@ -65,6 +65,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
+            position: relative;
         }
         
         .logo {
@@ -111,6 +112,24 @@
             width: 100%;
         }
         
+        /* Бургер меню */
+        .burger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+        }
+        
+        .burger div {
+            width: 30px;
+            height: 3px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+        
         /* Герой секция */
         .hero {
             height: 100vh;
@@ -126,6 +145,7 @@
             max-width: 800px;
             margin: 0 auto;
             padding: 0 20px;
+            width: 100%;
         }
         
         .hero-content h1 {
@@ -133,6 +153,7 @@
             margin-bottom: 20px;
             color: white;
             animation: fadeInUp 1s ease;
+            line-height: 1.2;
         }
         
         .hero-content p {
@@ -284,6 +305,8 @@
         
         .skills .section-title h2 {
             color: white;
+            padding: 0 15px;
+            word-wrap: break-word;
         }
         
         .skills-grid {
@@ -376,21 +399,26 @@
         /* Контакты */
         .contact {
             background-color: var(--light);
+            text-align: center;
         }
         
         .contact-container {
             display: flex;
-            gap: 50px;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
         }
         
         .contact-info, .contact-form {
-            flex: 1;
+            width: 100%;
+            max-width: 600px;
         }
         
         .contact-info p {
             margin-bottom: 25px;
             display: flex;
             align-items: center;
+            justify-content: center;
             font-size: 1.1rem;
         }
         
@@ -400,7 +428,7 @@
             font-size: 1.5rem;
             width: 30px;
         }
-        
+         
         .form-group {
             margin-bottom: 25px;
         }
@@ -437,24 +465,24 @@
             background: var(--dark);
             color: white;
             text-align: center;
-            padding: 60px 0 30px;
+            padding: 30px 0 20px;
         }
         
         .social-links {
-            margin-bottom: 30px;
+            margin-bottom: 20px;
         }
         
         .social-links a {
             display: inline-block;
-            width: 50px;
-            height: 50px;
-            line-height: 50px;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
             text-align: center;
             background: rgba(255, 255, 255, 0.1);
             color: white;
             border-radius: 50%;
-            margin: 0 10px;
-            font-size: 1.2rem;
+            margin: 0 8px;
+            font-size: 1.1rem;
             transition: var(--transition);
         }
         
@@ -465,8 +493,9 @@
         }
         
         .copyright {
-            margin-top: 30px;
+            margin-top: 20px;
             opacity: 0.8;
+            font-size: 0.9rem;
         }
         
         /* Анимации */
@@ -515,10 +544,12 @@
             
             .hero-content h1 {
                 font-size: 2.2rem;
+                padding: 0 10px;
             }
             
             .hero-content p {
                 font-size: 1.2rem;
+                padding: 0 10px;
             }
             
             .btn-container {
@@ -537,11 +568,207 @@
             
             .nav-links {
                 display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(26, 54, 93, 0.95);
+                padding: 20px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .burger {
+                display: flex;
             }
             
             .portfolio-grid {
                 grid-template-columns: 1fr;
             }
+            
+            .section-title h2 {
+                font-size: 2rem;
+                padding: 0 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .logo span {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        .experience-education {
+            background-color: #f8f9fa;
+            position: relative;
+        }
+
+        .experience-education::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('background.png') no-repeat center center/cover;
+            opacity: 0.03;
+            z-index: -1;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border: 4px solid var(--secondary);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+            text-align: right;
+        }
+
+        .left::after {
+            right: -13px;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .right::after {
+            left: -13px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content .date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .timeline-content ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .timeline-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Адаптивность для таймлайна */
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 18px;
+            }
+
+            .left, .right {
+                left: 0;
+                text-align: left;
+            }
+        }
+        .in-progress-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
         }
     </style>
 </head>
@@ -552,14 +779,20 @@
             <nav>
                 <div class="logo">
                     <i class="fas fa-industry"></i>
-                    <span>Инженер-разработчик</span>
+                    <span>Алексей Игоревич Сметанкин</span>
                 </div>
                 <ul class="nav-links">
                     <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#experience-education">Опыт и образование</a></li>
                     <li><a href="#skills">Навыки</a></li>
                     <li><a href="#portfolio">Портфолио</a></li>
                     <li><a href="#contact">Контакты</a></li>
                 </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -601,6 +834,60 @@
         </div>
     </section>
 
+<section id="experience-education" class="experience-education">
+        <div class="container">
+            <div class="section-title">
+                <h2>Опыт и образование</h2>
+            </div>
+            <div class="timeline">
+                <!-- Опыт работы 1 -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="date">Июль 2024 — настоящее время</span>
+                        <h3>Начальник лаборатории</h3>
+                        <h4>АО "Светлана Электронприбор"</h4>
+                        <ul>
+                            <li>Обеспечение своевременного и качественного выполнения порученных работ в соответствии с планами предприятия</li>
+                            <li>Разработка и координация индивидуальных рабочих планов и графиков выполнения работ</li>
+                            <li>Разработка концепции и технического задания</li>
+                            <li>Осуществление контроля за соблюдением правил внутреннего трудового распорядка</li>
+                            <li>Формирование и визирование внутренних документов предприятия</li>
+                            <li>Непосредственное участие в разработке, монтаже и запуске изготавливаемого оборудования</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Опыт работы 2 -->
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="date">Октябрь 2021 — Июль 2024</span>
+                        <h3>Инженер-программист 2 категории</h3>
+                        <h4>АО "Светлана Электронприбор"</h4>
+                        <ul>
+                            <li>Разработка электрических принципиальных схем согласно ЕСКД</li>
+                            <li>Проектирование печатных плат</li>
+                            <li>Разработка ПО для микроконтроллеров STM32 и Microchip(AVR)</li>
+                            <li>Монтаж и пусконаладочные работы по запуску разработанного устройства в производственную линию</li>
+                            <li>Разработка ПО для ПЛК на языках стандарта IEC 61131-3</li>
+                            <li>Монтаж электроустановок АСУ ТП и запуск в производственную линию</li>
+                            <li>Составление конструкторской документации на разрабатываемые устройства</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Образование -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="date">2023</span>
+                        <h3>Магистр электроники и наноэлектроники</h3>
+                        <h4>Санкт-Петербургский государственный электротехнический университет "ЛЭТИ" им. В.И. Ульянова (Ленина)</h4>
+                        <p>Факультет электроники, специальность "Электроника и наноэлектроника"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Навыки -->
     <section id="skills" class="skills">
         <div class="container">
@@ -626,7 +913,7 @@
                 <div class="skill-card">
                     <i class="fas fa-industry"></i>
                     <h3>Проектирование электроустановок с АСУ ТП</h3>
-                    <p>Проектирование и контроль совокупности электрической,вакуумной, газовой систем электрооборудования, выбор комплектующих, организация работ по разработке, изготовлению и монтажу оборудования.</p>
+                    <p>Проектирование электрической,вакуумной, газовой систем электрооборудования, выбор комплектующих, организация работ по разработке, изготовлению и монтажу оборудования.</p>
                 </div>
                 <div class="skill-card">
                     <i class="fas fa-server"></i>
@@ -636,23 +923,29 @@
                 <div class="skill-card">
                     <i class="fas fa-tools"></i>
                     <h3>Монтаж и пусконаладка</h3>
-                    <p>Проводной.</p>
+                    <p>Проводной монтаж электроустановок, монтаж ПП.</p>
                 </div>
                 <div class="skill-card">
                     <i class="fas fa-cog"></i>
                     <h3>Программирование ПЛК</h3>
-                    <p>Разработка программ для ПЛК (Siemens, Schneider Electric, ОВЕН) на языках LD, FBD, ST.</p>
+                    <p>Разработка программ для ПЛК (ОВЕН ПЛК 210) на языке ST.</p>
                 </div>
                 <div class="skill-card">
                     <i class="fas fa-cube"></i>
                     <h3>Проектирование 3D моделей</h3>
-                    <p>Создание 3D моделей деталей и сборок в SolidWorks, Kompas-3D, проектная документация.</p>
+                    <p>Разработка 3D моделей корпусов электронных изделий в среде Kompas-3D, 3D печать.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-python"></i>
+                    <h3>Разработка ПО на Python</h3>
+                    <p>Разработка систем компьютерного зрения с open.cv; Парсинг документов c библиотекой pandas, генерация отчётов; Графические приложения с PyQT6</p>
+                </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Портфолио -->
+<!-- Портфолио -->
     <section id="portfolio" class="portfolio">
         <div class="container">
             <div class="section-title">
@@ -660,52 +953,82 @@
             </div>
             <div class="portfolio-grid">
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Система контроля качества">
+                    <img src="PhaseShifter_1.jpeg" alt="Блок управления переключением фаз фазовращателей">
                     <div class="portfolio-overlay">
-                        <h3>Система контроля качества</h3>
-                        <p>Автоматизированная система визуального контроля продукции с возможностью сортировки.</p>
+                        <h3>БУПФФ</h3>
+                        <p>Прибор осуществляет подачу и измерение прямого тока или обратного напряжения на выбранный разряд фазовращателя (в режиме "работа") или на выбранный выход разряда (в режиме "контроль").</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Промышленные печи">
+                    <img src="cathod_1.jpeg" alt="Установка отпыливания катодов">
                     <div class="portfolio-overlay">
-                        <h3>Система управления промышленными печами</h3>
-                        <p>Разработка системы управления температурными режимами печей с точностью ±1°C.</p>
+                        <h3>Установка отпыливания катодов</h3>
+                        <p>Электроустановка осуществляет откачку до уровня вакуума 1*10⁻⁷мм. рт. ст. и нагрев изделия.</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1581092581093-2ce4c869b51a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Вакуумные установки">
+                    <img src="open.cv.png" alt="Идентификация дефектов">
                     <div class="portfolio-overlay">
-                        <h3>Вакуумные установки</h3>
-                        <p>Система управления вакуумным напылительным оборудованием с ПЛК и сенсорной панелью.</p>
+                        <h3>Идентификация дефектов</h3>
+                        <p>ПО получает изображения кристаллов с микроскопа (ориентация и масштаб различны), выравнивает все кристаллы, обрезает лишний фон и детектирует дефекты, опираясь на изображение (референс) идеального кристалла.</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1581092446335-3497013125e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="ЧПУ системы">
+                    <img src="ball_grinding_1.jpeg" alt="ЧПУ системы">
                     <div class="portfolio-overlay">
                         <h3>Двухосевые ЧПУ системы</h3>
-                        <p>Разработка системы управления двухкоординатным позиционированием с шаговыми двигателями.</p>
+                        <p>Установка осуществляет автоматическое сверление лунок в полупроводниковой пластине по указанным координатам, расчёт глубины залегания p-n перехода по длинам хорд лунок.</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f95c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Программное обеспечение">
+                    <img src="request_generator_1.png" alt="Генератор заявок на закупку комплектующих">
                     <div class="portfolio-overlay">
-                        <h3>SCADA система</h3>
-                        <p>Разработка программного обеспечения для визуализации и управления технологическим процессом.</p>
+                        <h3>Генератор заявок</h3>
+                        <p>ПО сканирует файлы xlsx, выгруженные из корзины магазинов, определяет позиции товаров (Наименование, Артикул, Цена и т.д.) и генерирует полноценный оформленный Excel файл со всеми позициями товаров, оформленный по заданному шаблону. ПО также позволяет сформировать Word файл служебной записки на приобретение указанных товаров.</p>
                     </div>
                 </div>
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a78e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Электрический шкаф">
+                    <img src="vaccum_post.jpeg" alt="Установки вакуумные">
                     <div class="portfolio-overlay">
-                        <h3>Шкаф управления</h3>
-                        <p>Проектирование и сборка шкафа управления для системы вентиляции производственного цеха.</p>
+                        <h3>Установки вакуумные</h3>
+                        <p>Электроустановки для тестирования СВЧ изделий в среде высокого вакуума. Осуществляют нагрев и подачу высокого напряжения на изделие.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="electroforez.jpeg" alt="Установка электрофореза">
+                    <div class="portfolio-overlay">
+                        <h3>Установка электрофореза</h3>
+                        <p>Электроустановки для нанесения защитного стеклянного покрытия на ПП пластины методом электрофореза.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="thermostate.png" alt="Промышленный термостат">
+                    <div class="portfolio-overlay">
+                        <h3>Универсальный промышленный термостат</h3>
+                        <p>Конфигурируемый промышленный термостат с сенсорным дисплеем DWIN, универсальными входами (термопары/термосопротивление), интерфейсом RS-485, релейными и аналоговым выходами и маломощным симистором.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="2-k.jpeg" alt="Двухколпаковая печь">
+                    <div class="portfolio-overlay">
+                        <div class="in-progress-badge">В разработке</div>
+                        <h3>АСУ ТП двухколпаковой печью</h3>
+                        <p>Разработка АСУ двухколпаковой водородной печью на базе ПЛК ОВЕН 210 и СП315.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="solder_robot.png" alt="ЧПУ паяльный робот">
+                    <div class="portfolio-overlay">
+                        <div class="in-progress-badge">В разработке</div>
+                        <h3>Паяльный робот с ЧПУ</h3>
+                        <p>Разработка автоматизированной системы для точной пайки выводных компонентов электронных компонентов с использованием ЧПУ. Система включает точное позиционирование, контроль температуры и автоматическую подачу припоя.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Контакты -->
+       <!-- Контакты -->
     <section id="contact" class="contact">
         <div class="container">
             <div class="section-title">
@@ -713,42 +1036,22 @@
             </div>
             <div class="contact-container">
                 <div class="contact-info">
-                    <p><i class="fas fa-envelope"></i> Email: engineer@example.com</p>
-                    <p><i class="fas fa-phone"></i> Телефон: +7 (XXX) XXX-XX-XX</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Местоположение: Россия</p>
-                    <p><i class="fas fa-clock"></i> Время работы: Пн-Пт, 9:00-18:00</p>
+                    <p><i class="fas fa-envelope"></i> Email: a.i.smetankin@yandex.ru</p>
+                    <p><i class="fas fa-phone"></i> Телефон: +7 (963) 247-30-02</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Местоположение: Россия, Санкт-Петербург</p>
                 </div>
                 <div class="contact-form">
-                    <form>
-                        <div class="form-group">
-                            <label for="name">Ваше имя</label>
-                            <input type="text" id="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Ваш Email</label>
-                            <input type="email" id="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Сообщение</label>
-                            <textarea id="message" required></textarea>
-                        </div>
-                        <button type="submit" class="btn">Отправить сообщение</button>
-                    </form>
+                  
                 </div>
             </div>
         </div>
     </section>
 
+
     <!-- Футер -->
     <footer>
         <div class="container">
-            <div class="social-links">
-                <a href="#"><i class="fab fa-telegram"></i></a>
-                <a href="#"><i class="fab fa-whatsapp"></i></a>
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-github"></i></a>
-            </div>
-            <p class="copyright">&copy; 2023 Инженер-разработчик промышленного оборудования. Все права защищены.</p>
+            <p class="copyright">&copy; 2025 Алексей Игоревич Сметанкин</p>
         </div>
     </footer>
 
@@ -790,6 +1093,21 @@
             element.style.opacity = 0;
             element.style.transform = 'translateY(20px)';
             element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // Бургер меню
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
         });
         
         window.addEventListener('scroll', animateOnScroll);
